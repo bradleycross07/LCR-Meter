@@ -76,10 +76,16 @@ Record every pin here once it is fixed in the `.ioc`. Pins are still decided onc
 | Pin         | Function               | Notes                                          |
 | ----------- | ---------------------- | ---------------------------------------------- |
 | PA2 / PA3   | USART2 TX / RX         | ST-LINK virtual COM port (debug output)        |
-| PB8         | `LED_GREEN`            | Nucleo user LED, also the BOOT0 pin            |
-| PA13 / PA14 | SWDIO / SWCLK          | Debugger — **never reassign**                  |
-| PB3         | T_SWO                  | ST-LINK trace output, not used yet             |
-| PB7 / PA15  | leave unconfigured     | joined to PA5 / PA6 by solder bridges on the Nucleo |
+| PB8         | `LED_GREEN`            | nucleo user LED, also the BOOT0 pin            |
+| PA13 / PA14 | SWDIO / SWCLK          | debugger                                       |
+| PB3         | T_SWO                  | ST-LINK trace output                           |
+| PB7 / PA15  | left unconfigured      | joined to PA5/PA6 by solder bridges            |
+| PA12        | `LCD_RS`               | LCD register select                            |
+| PB0         | `LCD_E`                | LCD enable                                     |
+| PB6         | `LCD_D4`               | LCD data bit 4                                 |
+| PA8         | `LCD_D5`               | LCD data bit 5                                 |
+| PA11        | `LCD_D6`               | LCD data bit 6                                 |
+| PB3         | `LCD_D7`               | LCD data bit 7 (temporary)                     |
 
 ## Coding conventions (grabbed from Dave's 'Getting Started' book)
 
