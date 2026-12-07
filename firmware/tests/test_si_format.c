@@ -11,10 +11,14 @@
 
 static void print_lcd(const char *s)
 {
-	for (size_t i = 0; s[i] != '\0'; i++) {
-		if ((unsigned char)s[i] == 0xF4) {
+	for (size_t i = 0; s[i] != '\0'; i++)
+	{
+		if ((unsigned char)s[i] == 0xF4)
+		{
 			printf("Ω");
-		} else {
+		}
+		else
+		{
 			putchar(s[i]);
 		}
 	}
@@ -26,9 +30,12 @@ static void check(float value, const char *unit, const char *expected)
 	char buf[LCD_COLS + 1];
 	si_format(value, unit, buf, sizeof(buf));
 
-	if (strcmp(buf, expected) == 0) {
+	if (strcmp(buf, expected) == 0) 
+	{
 		printf("PASS got: \"");
-	} else {
+	} 
+	else
+	{
 		printf("FAIL got: \"");
 	}
 	print_lcd(buf);
@@ -47,6 +54,8 @@ int main(void)
 	check(9.996f,   OHM, "10.0" OHM); /* rounds up into 1 decimal place */
 	check(99.96f,   OHM, "100" OHM); /* rounds up into 0 decimal places */
 	check(999.7f,   OHM, "1.00k" OHM); /* rounds up into the next prefix */
+	check(99.7f,    OHM, "99.7" OHM); /* just below the 0-decimal cut-off */
+	check(-2200.0f, OHM, "-2.20k" OHM); /* negative */
 	check(0.0f,     OHM, "0.00" OHM); /* zero */
 	return 0;
 }
