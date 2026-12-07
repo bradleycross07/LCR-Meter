@@ -15,7 +15,7 @@ impedance and converts it to R, C or L. The test frequency (100 Hz, 1 kHz or
 
 | Subsystem          | Part / approach                                              |
 | ------------------ | ------------------------------------------------------------ |
-| Microcontroller    | NUCLEO-G071RB (STM32G071RB)                                  |
+| Microcontroller    | NUCLEO-G431KB (STM32G431KB)                                  |
 | Signal generation  | AD9833 DDS, 100 Hz / 1 kHz / 10 kHz                          |
 | Analogue front end | MCP6004 quad op-amp buffers                                  |
 | Display / controls | 16×2 LCD, hold buttons and terminal block                    |

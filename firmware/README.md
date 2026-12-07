@@ -1,6 +1,6 @@
 # firmware
 
-STM32CubeIDE project for the LCR meter, targeting the NUCLEO-G071RB microcontroller.
+STM32CubeIDE project for the LCR meter, targeting the NUCLEO-G431KB board.
 
 ## Toolchain
 
@@ -11,7 +11,7 @@ pull requests fill up with unnecessary noise.
 | -------------------------- | ---------------------- |
 | STM32CubeIDE               | 2.2.0 (build 29186)    |
 | STM32CubeMX                | 6.18                   |
-| STM32Cube FW_G0 package    | V1.6.3                 |
+| STM32Cube FW_G4 package    | V1.6.3                 |
 
 STM32CubeIDE and STM32CubeMX are separate now, so download & install them from the website at two different places.
 
@@ -26,12 +26,12 @@ STM32CubeIDE and STM32CubeMX are separate now, so download & install them from t
 3. Run this in the terminal (copy and paste) - `git clone https://github.com/bradleycross07/LCR-Meter.git` 
 4. It'll make a new folder you can check this in your terminal right now by just typing `ls` (meaning list) and then run `cd LCR-Meter` (pressing `Tab` after `cd` automatically detects `LCR-Meter`) making it easy. And for peace of mind run `git pull` to make sure it's up to date anyways.
 5. In STM32CubeIDE: File → Open Projects from File System... and select the
-   `firmware/LCR-Meter/` folder inside `Electronics-Project/LCR-Meter`. It is opened in place; nothing is copied into
+   `firmware/g431kb/` folder inside `Electronics-Project/LCR-Meter`. It is opened in place; nothing is copied into
    your workspace. Keep your workspace folder outside the repository.
 6. Build with **Project → Build Project**, then run or debug on the Nucleo
    board over USB.
 
-To change pins, clocks or peripherals: open `firmware/LCR-Meter/LCR-Meter.ioc`
+To change pins, clocks or peripherals: open `firmware/g431kb/g431kb.ioc`
 in standalone STM32CubeMX, make the change, click **GENERATE CODE**, then
 press F5 on your keyboard to refresh.
 
@@ -39,9 +39,11 @@ press F5 on your keyboard to refresh.
 
 ```
 firmware/
-└── LCR-Meter/                 the STM32CubeIDE project
-    ├── LCR-Meter.ioc          CubeMX configuration (pins, clocks, peripherals)
-    ├── STM32G071RBTX_FLASH.ld linker script
+├── g071rb/                    old NUCLEO-G071RB project was to start with as a test
+├── tests/                     tests for our maths, run with gcc toolchain
+└── g431kb/                    the STM32CubeIDE project
+    ├── g431kb.ioc             CubeMX configuration (pins, clocks, peripherals)
+    ├── STM32G431KBTX_FLASH.ld linker script
     ├── Core/
     │   ├── Inc/               headers (CubeMX-generated + our modules)
     │   ├── Src/               sources (CubeMX-generated + our modules)
@@ -65,26 +67,19 @@ Our own code goes in `Core/Src` and `Core/Inc`, one `.c`/`.h` pair per module.
 
 ## Clock
 
-Set SYSCLK to 64 MHz (that's the board's maximum) in STM32CubeMX, it'll set everything else to 64 MHz. 
+SYSCLK is 170 MHz (G431's maximum), made from the internal HSI oscillator through the PLL. The buses and timers all run at 170 MHz too.
 
 ## Pin assignments
 
 Record every pin here once it is fixed in the `.ioc`. Pins are still decided once the PCB is fully made.
 
-| Pin        | Function               | Notes                                        |
-| ---------- | ---------------------- | -------------------------------------------- |
-| PA2 / PA3  | USART2 TX / RX         | Nucleo virtual COM port (debug output)       |
-| PA5        | `LED_GREEN`            | Nucleo user LED (also usable by SPI1 / DAC)  |
-| PA13 / PA14| SWDIO / SWCLK          | Debugger — **never reassign**                |
-| PC13       | User button (B1)       | Nucleo blue button                           |
-| PC14 / PC15| LSE 32.768 kHz crystal | On the Nucleo board                          |
-| PF0        | MCO input              | 8 MHz clock from the ST-LINK                 |
-| PA10       | `LCD_RS`               | LCD register select (via 74HCT541 buffer)    |
-| PB3        | `LCD_E`                | LCD enable                                   |
-| PB5        | `LCD_D4`               | LCD data bit 4                               |
-| PB4        | `LCD_D5`               | LCD data bit 5                               |
-| PB14       | `LCD_D6`               | LCD data bit 6                               |
-| PA8        | `LCD_D7`               | LCD data bit 7 (LCD R/W is tied to ground)   |
+| Pin         | Function               | Notes                                          |
+| ----------- | ---------------------- | ---------------------------------------------- |
+| PA2 / PA3   | USART2 TX / RX         | ST-LINK virtual COM port (debug output)        |
+| PB8         | `LED_GREEN`            | Nucleo user LED, also the BOOT0 pin            |
+| PA13 / PA14 | SWDIO / SWCLK          | Debugger — **never reassign**                  |
+| PB3         | T_SWO                  | ST-LINK trace output, not used yet             |
+| PB7 / PA15  | leave unconfigured     | joined to PA5 / PA6 by solder bridges on the Nucleo |
 
 ## Coding conventions (grabbed from Dave's 'Getting Started' book)
 
